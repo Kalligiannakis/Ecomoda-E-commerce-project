@@ -1,0 +1,101 @@
+/* Order Search & Status Filters */
+.order-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.order-controls input,
+.order-controls select {
+    min-width: 0;
+    padding: 9px 11px;
+    color: var(--text-color);
+    background: var(--surface-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.order-controls input {
+    flex: 1;
+}
+
+/* Scrollable Orders Table */
+.orders-section {
+    max-height: 440px;
+    overflow: auto;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border-color);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgb(25 31 55 / 4%);
+}
+
+.orders-section table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.orders-section th,
+.orders-section td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--card-border-color);
+    font-size: 0.85rem;
+}
+
+.orders-section th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    color: var(--heading-color);
+    background: var(--subtle-bg);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.orders-section tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.orders-section tbody tr:hover {
+    background: var(--hover-bg);
+}
+
+/* Order ID & Action Buttons */
+.order-id {
+    color: var(--heading-color);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-details,
+.btn-status {
+    padding: 7px 10px;
+    color: #173526;
+    background: #edf7ee;
+    border: 1px solid var(--accent-soft-border);
+    border-radius: 7px;
+    font: inherit;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+:is(body[data-theme="dark"], body.dark-theme) .btn-details {
+    color: #e4f4e7;
+    background: var(--accent-soft-bg);
+}
+
+.btn-status {
+    color: #fff;
+    background: rgb(9, 96, 1);
+    border-color: rgb(9, 96, 1);
+}
+
+/* Responsive Orders */
+@media (max-width: 760px) {
+    .order-controls {
+        flex-direction: column;
+    }
+}

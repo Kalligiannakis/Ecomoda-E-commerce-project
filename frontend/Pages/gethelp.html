@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Help - Ecomoda Commerce</title>
+    <link rel="icon" type="image/png" href="img/leaf.png?v=2">
+    <link rel="stylesheet" href="Style/style.css">
+    <script src="Script/LogOut.js" defer></script>
+    <script src="Script/language.js" defer></script>
+    <script src="Script/gethelp.js" defer></script>
+</head>
+<body>
+
+    <!-- Ecomoda Logo & Search Header -->
+    <header class="topbar">
+        <a href="dashboard.html" class="brand">
+            <img src="img/Ecomoda logo.png" alt="Ecomoda logo">
+        </a>
+        <form class="search-bar" role="search">
+            <input type="search" placeholder="Search products..." aria-label="Search products">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Main navigation">
+            <section class="sidebar-section">
+                <h2>ShopAdmin</h2>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="ordermanagement.html">Order Management</a></li>
+                        <li><a href="reports.html">Reports</a></li>
+                        <li><a href="sales.html">Sales</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Others</h2>
+                <nav>
+                    <ul>
+                        <li><a href="settings.html">Settings</a></li>
+                        <li><a href="gethelp.html" aria-current="page">Get Help</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="sidebar-section sign-out">
+                <h2>Sign Out</h2>
+                <nav>
+                    <ul>
+                        <li><button type="button">Log Out</button></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">🌝</span>
+            </button>
+        </aside>
+
+        <!-- Main Content: Dynamic Get Help Center -->
+        <main class="main-content help-page">
+            
+            <!-- Headers -->
+            <div class="help-hero">
+                <h1>Get Help</h1>
+                <p>How can we help you today?</p>
+                <div class="help-search-wrapper">
+                    <input type="text" id="faqSearch" placeholder="Search for answers
+                     (e.g., returns, inventory, orders)...">
+                </div>
+            </div>
+
+            <!-- Contact Cards -->
+            <section class="contact-cards" aria-label="Contact Methods">
+                <div class="contact-card">
+                    <span class="contact-icon"></span>
+                    <div>
+                        <h3>Support Phone</h3>
+                        <p>+30 210 1234567 (Mon-Fri, 09:00 - 18:00)</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-icon"></span>
+                    <div>
+                        <h3>IT Support Email</h3>
+                        <p>support@ecomoda.gr (Απάντηση εντός 2 ωρών)</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-icon"></span>
+                    <div>
+                        <h3>Store Status</h3>
+                        <p>The server is running smoothly (100%)</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="help-grid">
+                
+                <!-- Ticket  -->
+                <section class="ticket-section">
+                    <h2>Υποβολή Αιτήματος Υποστήριξης</h2>
+                    <form id="ticketForm" class="ticket-form">
+                        <div class="form-group">
+                            <label for="ticketSubject">Θέμα Αιτήματος</label>
+                            <input type="text" id="ticketSubject" placeholder="π.χ. Πρόβλημα με εκτύπωση voucher" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ticketCategory">Category</label>
+                                <select id="ticketCategory" required>
+                                    <option value="Technical Issue">Technical Issue</option>
+                                    <option value="Payments & Revenue">Payments & Revenue</option>
+                                    <option value="Inventory">Inventory</option>
+                                    <option value="Account">Account</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ticketPriority">Priority</label>
+                                <select id="ticketPriority" required>
+                                    <option value="Normal">Normal</option>
+                                    <option value="High">High</option>
+                                    <option value="Emergent">Emergent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ticketMessage">What is the Problem?</label>
+                            <textarea id="ticketMessage" rows="4" placeholder="Describe the issue you are facing..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit-ticket">Submit Request</button>
+                    </form>
+
+                    <!-- List of My Tickets -->
+                    <div class="my-tickets">
+                        <h3>My previous Tickets</h3>
+                        <ul id="ticketsList" class="tickets-list"></ul>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Ecomoda Commerce</title>
+    <link rel="icon" type="image/png" href="img/leaf.png?v=2">
+    <link rel="stylesheet" href="Style/style.css">
+    <script src="Script/LogOut.js" defer></script>
+    <script src="Script/language.js" defer></script>
+    <script src="Script/settings.js" defer></script>
+</head>
+<body>
+
+    <!-- Ecomoda Logo & Search Header -->
+    <header class="topbar">
+        <a href="dashboard.html" class="brand">
+            <img src="img/Ecomoda logo.png" alt="Ecomoda logo">
+        </a>
+        <form class="search-bar" role="search">
+            <input type="search" placeholder="Search products..." aria-label="Search products">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Main navigation">
+            <section class="sidebar-section">
+                <h2>ShopAdmin</h2>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="ordermanagement.html">Order Management</a></li>
+                        <li><a href="reports.html">Reports</a></li>
+                        <li><a href="sales.html">Sales</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Others</h2>
+                <nav>
+                    <ul>
+                        <li><a href="settings.html" aria-current="page">Settings</a></li>
+                        <li><a href="gethelp.html">Get Help</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="sidebar-section sign-out">
+                <h2>Sign Out</h2>
+                <nav>
+                    <ul>
+                        <li><button type="button">Log Out</button></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">🌝</span>
+            </button>
+        </aside>
+
+        <!-- Main Content: Dynamic Settings -->
+        <main class="main-content settings-page">
+            
+            <div class="settings-header">
+                <div>
+                    <h1>Settings</h1>
+                    <p class="subtitle">Manage administrator profile</p>
+                </div>
+                <button type="button" id="resetSettingsBtn" class="btn-outline">Reset Defaults</button>
+            </div>
+
+            <!-- Profile Overview -->
+            <section class="profile-overview-card" aria-label="Profile Summary">
+                <div class="avatar-circle" id="avatarInitials">AD</div>
+                <div class="overview-details">
+                    <h2 id="previewAdminName">Admin Ecomoda</h2>
+                    <p id="previewAdminEmail">admin@ecomoda.gr</p>
+                    <div class="overview-badges"> 
+                    </div>
+                </div>
+            </section>
+
+            <div class="settings-grid">
+                
+                <!-- Profile Details -->
+                <section class="settings-card">
+                    <h2>👤 Profile Details</h2>
+                    <form id="profileForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="adminName">Administrator Name</label>
+                            <input type="text" id="adminName" value="Admin Ecomoda" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminEmail">Email Address</label>
+                            <input type="email" id="adminEmail" value="admin@ecomoda.gr" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminPhone">Support Phone Number</label>
+                            <input type="tel" id="adminPhone" value="+30 210 1234567">
+                        </div>
+
+                        <button type="submit" class="btn-save">Save Profile</button>
+                    </form>
+                </section>
+
+                <!-- Store Settings -->
+                <section class="settings-card">
+                    <h2>🏪 Store Settings</h2>
+                    <form id="storeForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="storeName">Store Name</label>
+                            <input type="text" id="storeName" value="Ecomoda Commerce" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="storeCurrency">Store Currency</label>
+                            <select id="storeCurrency">
+                                <option value="Ευρώ (€)" selected>Ευρώ (€)</option>
+                                <option value="Δολάριο ($)">Δολάριο ($)</option>
+                                <option value="Λίρα (£)">Λίρα (£)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="freeShippingLimit">Free Shipping Limit (€)</label>
+                            <input type="number" id="freeShippingLimit" value="50" min="0" step="5">
+                        </div>
+
+                        <button type="submit" class="btn-save">Save</button>
+                    </form>
+                </section>
+
+                <!-- Profile Preferences & Notifications -->
+                <section class="settings-card">
+                    <h2>🎨 Appearance & Notifications</h2>
+                    <div class="toggles-list">
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Dark Mode</strong>
+                                <p>Relax your eyes in soldier</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Low Stock Notifications</strong>
+                                <p>Notification when an item falls under 5 units</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="lowStockToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Order Sound Notifications</strong>
+                                <p>Play sound on each new customer order</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="orderSoundToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Change Password -->
+                <section class="settings-card">
+                    <h2>🔒 Change Password</h2>
+                    <form id="passwordForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="••••••••" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">New Password (minimum 6 characters)</label>
+                            <input type="password" id="newPassword" placeholder="New Password" minlength="6" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirm New Password" minlength="6" required>
+                        </div>
+
+                        <button type="submit" class="btn-save">Update Password</button>
+                    </form>
+                </section>
+
+            </div>
+
+            <!-- Toast Notification -->
+            <div id="toastNotification" class="toast hidden" role="status" aria-live="polite"></div>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+/* Sales Layout & Header */
+.sales-page {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.sales-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: var(--panel-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+}
+
+.sales-header h1 {
+    margin: 0 0 4px;
+    color: var(--heading-alt);
+    font-size: 1.6rem;
+}
+
+/* Turnover KPI Cards */
+.turnover-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.turnover-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background: var(--panel-bg);
+    border-left: 5px solid var(--brand-primary);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.turnover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgb(0 0 0 / 8%);
+}
+
+.card-label {
+    color: var(--muted-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.card-amount {
+    color: var(--heading-alt);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.card-meta {
+    align-self: flex-start;
+    padding: 4px 10px;
+    color: var(--accent-soft-text);
+    background: var(--accent-soft-bg);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Quick Sale Form */
+.quick-sale-card,
+.transactions-container {
+    padding: 22px;
+    background: var(--panel-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+}
+
+.quick-sale-card h2 {
+    margin: 0 0 16px;
+    color: var(--heading-alt);
+    font-size: 1.2rem;
+}
+
+.quick-sale-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.quick-sale-form input,
+.quick-sale-form select,
+.sales-controls > input {
+    min-width: 0;
+    padding: 10px 12px;
+    color: var(--heading-alt);
+    background: var(--hover-bg);
+    border: 1px solid #c8d6ce;
+    border-radius: 8px;
+    font: inherit;
+}
+
+:is(body[data-theme="dark"], body.dark-theme) .quick-sale-form input,
+:is(body[data-theme="dark"], body.dark-theme) .quick-sale-form select,
+:is(body[data-theme="dark"], body.dark-theme) .sales-controls > input {
+    border-color: var(--border-color);
+}
+
+.quick-sale-form input:focus,
+.quick-sale-form select:focus,
+.sales-controls > input:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgb(33 136 56 / 15%);
+}
+
+.btn-add-sale {
+    padding: 10px 14px;
+    color: #fff;
+    background: var(--brand-primary);
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.btn-add-sale:hover {
+    background: #1b3b2b;
+    transform: translateY(-1px);
+}
+
+/* Search & Payment Method Filters */
+.sales-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.sales-controls > input {
+    flex: 1 1 240px;
+}
+
+.payment-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    padding: 8px 12px;
+    color: var(--heading-alt);
+    background: var(--panel-bg);
+    border: 1px solid #c8d6ce;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    color: #fff;
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+/* Transactions Table */
+.transactions-container {
+    max-height: 440px;
+    overflow: auto;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.transactions-table th,
+.transactions-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+.transactions-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    color: var(--heading-alt);
+    background: var(--subtle-bg);
+    font-weight: 600;
+}
+
+.transactions-table tbody tr:hover {
+    background: var(--hover-bg);
+}
+
+.transactions-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.method-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.method-card {
+    color: #185b35;
+    background: #e6f4ea;
+}
+
+.method-paypal {
+    color: #164a72;
+    background: #e7f1f8;
+}
+
+.method-cod {
+    color: #79521b;
+    background: #fff3d9;
+}
+
+.amount-cell {
+    color: var(--brand-primary);
+    font-weight: 700;
+}
+
+/* Responsive Sales */
+@media (max-width: 760px) {
+    .sales-page {
+        padding: 16px;
+    }
+
+    .sales-header,
+    .quick-sale-card,
+    .transactions-container {
+        padding: 16px;
+    }
+
+    .quick-sale-form {
+        grid-template-columns: 1fr;
+    }
+}

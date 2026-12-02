@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Ecomoda Commerce</title>
+    <link rel="icon" type="image/png" href="img/leaf.png?v=2">
+    <link rel="stylesheet" href="Style/style.css">
+    <script src="Script/LogOut.js" defer></script>
+    <script src="Script/language.js" defer></script>
+    <script src="Script/products.js" defer></script>
+</head>
+<body>
+
+    <!-- Ecomoda Logo & Search Header -->
+    <header class="topbar">
+        <a href="dashboard.html" class="brand">
+            <img src="img/Ecomoda logo.png" alt="Ecomoda logo">
+        </a>
+        <form class="search-bar" role="search">
+            <input type="search" placeholder="Search products..." aria-label="Search products">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Main navigation">
+            <section class="sidebar-section">
+                <h2>ShopAdmin</h2>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="ordermanagement.html">Order Management</a></li>
+                        <li><a href="reports.html">Reports</a></li>
+                        <li><a href="sales.html">Sales</a></li>
+                        <li><a href="products.html" aria-current="page">Products</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Others</h2>
+                <nav>
+                    <ul>
+                        <li><a href="settings.html">Settings</a></li>
+                        <li><a href="gethelp.html">Get Help</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="sidebar-section sign-out">
+                <h2>Sign Out</h2>
+                <nav>
+                    <ul>
+                        <li><button type="button">Log Out</button></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">🌝</span>
+            </button>
+        </aside>
+
+        <!-- Main Content: Clothing Products -->
+        <main class="main-content products-page">
+            
+            <div class="products-header">
+                <div>
+                    <h1>Product Storage</h1>
+                    <p class="subtitle">Manage your clothing inventory</p>
+                </div>
+                <button type="button" id="toggleFormBtn" class="btn-primary">+ Πρόσθεσε Προϊόν</button>
+            </div>
+
+            <!-- Inventory Stats -->
+            <section class="inventory-stats" aria-label="Στατιστικά αποθέματος">
+                <div class="stat-card">
+                    <span class="stat-label">Σύνολο προϊόντων</span>
+                    <div class="stat-value" id="totalProductsCount">0</div>
+                    <span class="stat-meta">Διαθέσιμα προϊόντα</span>
+                </div>
+
+                <div class="stat-card warning">
+                    <span class="stat-label">Χαμηλό απόθεμα</span>
+                    <div class="stat-value" id="lowStockCount">0</div>
+                    <span class="stat-meta">Προϊόντα με απόθεμα 1 έως 5 τεμάχια</span>
+                </div>
+
+                <div class="stat-card danger">
+                    <span class="stat-label">Εξαντλημένα προϊόντα</span>
+                    <div class="stat-value" id="outOfStockCount">0</div>
+                    <span class="stat-meta">Χρειάζονται αναπαραγγελία</span>
+                </div>
+            </section>
+
+            <!-- Add Product Form -->
+            <section id="addProductSection" class="add-product-card hidden">
+                <h2>Add New Product</h2>
+                <form id="addProductForm" class="add-product-form">
+                    <input type="text" id="prodName" placeholder="Product Name (e.g. Organic Linen Shirt)" required>
+                    
+                    <select id="prodCategory" required>
+                        <option value="" disabled selected>Clothing Category</option>
+                        <option value="Μπλούζες & T-Shirts">Shirts & T-Shirts</option>
+                        <option value="Παντελόνια & Jeans">Trousers & Jeans</option>
+                        <option value="Φορέματα & Φούστες">Dress & Skirts</option>
+                        <option value="Πανωφόρια & Ζακέτες">Coats & Jackets</option>
+                    </select>
+
+                    <select id="prodSize" required>
+                        <option value="" disabled selected>Size</option>
+                        <option value="XS - L">XS - L</option>
+                        <option value="S - XL">S - XL</option>
+                        <option value="One Size">One Size</option>
+                    </select>
+
+                    <input type="number" id="prodPrice" placeholder="Price (€)" step="0.01" min="1" required>
+                    <input type="number" id="prodStock" placeholder="Stock (stk.)" min="0" required>
+                    
+                    <select id="prodIcon">
+                        <option value="👕">👕 Shirt / T-Shirt</option>
+                        <option value="👖">👖 Trousers / Jeans</option>
+                        <option value="👗">👗 Dress / Skirts</option>
+                        <option value="🧥">🧥 Coat / Jacket</option>
+                        <option value="🧣">🧣 Knitted / Sweater</option>
+                    </select>
+
+                    <button type="submit" class="btn-save">Save</button>
+                </form>
+            </section>
+
+            <!-- Product Filters -->
+            <section class="products-controls">
+                <input type="text" id="productSearch" placeholder="Search for products or categories...">
+                
+                <div class="filter-group">
+                    <select id="categoryFilter" aria-label="Product Category Filter">
+                        <option value="all">All Categories</option>
+                        <option value="Μπλούζες & T-Shirts">Shirts & T-Shirts</option>
+                        <option value="Παντελόνια & Jeans">Trousers & Jeans</option>
+                        <option value="Φορέματα & Φούστες">Dress & Skirts</option>
+                        <option value="Πανωφόρια & Ζακέτες">Coats & Jackets</option>
+                    </select>
+
+                    <select id="stockFilter" aria-label="Stock Filter">
+                        <option value="all">Full Stock</option>
+                        <option value="low">Low Stock (≤10)</option>
+                        <option value="out">Sold Out (0)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Product Grid -->
+            <section class="products-grid" id="productsGrid" aria-label="List of Fashion Items">
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

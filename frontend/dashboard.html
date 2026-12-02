@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!-- Header of the Dashboard -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Size of the Website -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecomoda Commerce</title>
+    <!-- Favicon import -->
+    <link rel="icon" type="image/png" href="img/leaf.png?v=2">
+    <!-- Link up with CSS -->
+    <link rel="stylesheet" href="Style/style.css">
+    <script src="Script/LogOut.js" defer></script>
+    <script src="Script/language.js" defer></script>
+    <script src="Script/dashboard.js" defer></script>
+</head> 
+<body>
+    <!-- Ecomoda Logo -->
+    <header class="topbar">
+        <a class="brand">
+            <img src="img/Ecomoda logo.png" alt="Ecomoda logo">
+        </a>
+        
+        <!-- Search Bar -->
+        <form class="search-bar" role="search">
+            <input type="search" placeholder="Search products..." aria-label="Search products">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Main navigation">
+            <section class="sidebar-section">
+                <h2>ShopAdmin</h2>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+                        <li><a href="ordermanagement.html">Order Management</a></li>
+                        <li><a href="reports.html">Reports</a></li>
+                        <li><a href="sales.html">Sales</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Others Section -->
+            <section class="sidebar-section">
+                <h2>Others</h2>
+                <nav>
+                    <ul>
+                        <li><a href="settings.html">Settings</a></li>
+                        <li><a href="gethelp.html">Get Help</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Sign Out Section -->
+            <section class="sidebar-section sign-out">
+                <h2>Sign Out</h2>
+                <nav>
+                    <ul>
+                        <li><button type="button">Log Out</button></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Light Mode & Dark Mode Toggle -->
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">🌝</span>
+            </button>
+        </aside>
+
+        <!-- Welcome Message -->
+        <main class="main-content">
+            <section class="welcome-message" aria-label="Welcome">
+                <h2>Welcome!</h2>
+                <p>Here's what's happening with your Ecomoda store over the last 30 days.</p>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards" aria-label="Sales summary">
+                <article class="summary-card1">
+                    <h2>Total Revenue</h2>
+                    <p class="summary-value" id="dashboardRevenue">0.00 €</p>
+                    <span class="summary-caption">Last 30 days</span>
+                </article>
+                <article class="summary-card2">
+                    <h2>Total Orders</h2>
+                    <p class="summary-value" id="dashboardOrderCount">0</p>
+                    <span class="summary-caption">Last 30 days</span>
+                </article>
+                <article class="summary-card3">
+                    <h2>Average Order Value</h2>
+                    <p class="summary-value" id="dashboardAverageOrder">0 €</p>
+                    <span class="summary-caption">Last 30 days</span>
+                </article>
+            </section>
+
+        
+            <!-- Dashboard Widgets -->
+            <section class="dashboard-widgets">
+                <article class="widget sales-widget">
+                    <div class="widget-header">
+                        <h2>Sales Overview · Last 30 days</h2>
+                    </div>
+                    <div class="sales-chart-area bar-chart-container" id="dashboardSalesChart" aria-label="Weekly revenue for the last 30 days"></div>
+                </article>
+
+                <article class="widget products-widget">
+                    <div class="widget-header">
+                        <h2>Recent Order Status</h2>
+                    </div>
+                    <div class="status-summary" id="orderStatusSummary"></div>
+                </article>
+
+                <article class="widget activity-widget">
+                    <div class="widget-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div id="activityList"></div>
+                </article>
+
+                <article class="widget orders-widget">
+                    <div class="widget-header">
+                        <h2>Recent Orders</h2>
+                    </div>
+                    <div class="orders-table-area">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+                <!-- Messaging Widget -->
+                <article class="widget messaging-widget">
+                    <div class="widget-header">
+                        <h2>Messaging Hub</h2>
+                        <button class="view-all-btn" type="button">View All</button>
+                    </div>
+
+                    <div class="messages-layout">
+                        <div class="message-list" aria-label="Customer message threads">
+                            <div class="message-thread active">
+                                <div class="avatar">A</div>
+                                <div class="thread-meta">
+                                    <strong>Λεωνίδας Παπαδόπουλος</strong>
+                                    <span>Order #ORD-1001 · status update</span>
+                                </div>
+                                <time>4m ago</time>
+                            </div>
+
+                            <div class="message-thread">
+                                <div class="avatar alt">KS</div>
+                                <div class="thread-meta">
+                                    <strong>Μάνος Ακουμιανάκης</strong>
+                                    <span>Order #ORD-1002 · completed</span>
+                                </div>
+                                <time>22m ago</time>
+                            </div>
+
+                            <div class="message-thread">
+                                <div class="avatar alt2">VK</div>
+                                <div class="thread-meta">
+                                    <strong>Κώστας Στιβακτάκης</strong>
+                                    <span>Order #ORD-1003 · cancelled</span>
+                                </div>
+                                <time>1h ago</time>
+                            </div>
+                        </div>
+
+                        <div class="conversation-preview" aria-label="Selected customer conversation">
+                            <div class="preview-header">
+                                <div class="avatar">A</div>
+                                <div>
+                                    <strong>Λεωνίδας Παπαδόπουλος</strong>
+                                    <small>Order #ORD-1001</small>
+                                </div>
+                            </div>
+
+                            <div class="message-bubble incoming">
+                                Hi, could you let me know the status of my order?
+                            </div>
+                            <div class="message-bubble outgoing">
+                                Your order is currently in progress. We’ll share another update when it ships.
+                            </div>
+
+                            <div class="composer">
+                                <input type="text" placeholder="Reply to customer" aria-label="Reply to customer">
+                                <button type="button">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

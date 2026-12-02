@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecomoda Commerce</title>
+     <!-- Favicon import -->
+    <link rel="icon" type="image/png" href="img/leaf.png?v=2">
+    <link rel="stylesheet" href="Style/style.css">
+    <script src="Script/LogOut.js" defer></script>
+    <script src="Script/language.js" defer></script>
+    <script src="Script/reports.js" defer></script>
+</head>
+<body>
+
+    <!-- Ecomoda Logo -->
+    <header class="topbar">
+        <a class="brand" href="dashboard.html">
+            <img src="Ecomoda logo.png" alt="Ecomoda logo">
+        </a>
+
+        <!-- Search Bar -->
+        <form class="search-bar" role="search">
+            <input type="search" placeholder="Search products..." aria-label="Search products">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Main navigation">
+            <section class="sidebar-section">
+                <h2>ShopAdmin</h2>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="ordermanagement.html">Order Management</a></li>
+                        <li><a href="reports.html" aria-current="page">Reports</a></li>
+                        <li><a href="sales.html">Sales</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Others Section -->
+            <section class="sidebar-section">
+                <h2>Others</h2>
+                <nav>
+                    <ul>
+                        <li><a href="settings.html">Settings</a></li>
+                        <li><a href="gethelp.html">Get Help</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Sign Out Section -->
+            <section class="sidebar-section sign-out">
+                <h2>Sign Out</h2>
+                <nav>
+                    <ul>
+                        <li><button type="button">Log Out</button></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Light Mode & Dark Mode Toggle -->
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">🌝</span>
+            </button>
+        </aside>
+
+        <!-- Main Content: Dynamic Reports -->
+        <main class="main-content reports-page">
+            
+            <div class="reports-header">
+                <div>
+                    <h1>Statistics</h1>
+                    <p class="subtitle">Analyze your store's performance</p>
+                </div>
+
+                <div class="timeframe-control">
+                    <label for="timeframeSelect">Timeframe:</label>
+                    <select id="timeframeSelect">
+                        <option value="days">Last 7 days</option>
+                        <option value="weeks" selected>Last 30 days</option>
+                        <option value="months">This Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid" aria-label="KPI Cards">
+                <div class="kpi-card">
+                    <span class="kpi-title">Total Revenue</span>
+                    <div class="kpi-value" id="kpiRevenue">0 €</div>
+                    <span class="kpi-trend positive" id="kpiRevenueTrend">+0%</span>
+                </div>
+
+                <div class="kpi-card">
+                    <span class="kpi-title">Customer Growth Rate</span>
+                    <div class="kpi-value" id="kpiGrowth">0%</div>
+                    <span class="kpi-trend positive" id="kpiGrowthTrend">+0 new customers</span>
+                </div>
+
+                <div class="kpi-card">
+                    <span class="kpi-title">Average Order Value</span>
+                    <div class="kpi-value" id="kpiAvgCart">0 €</div>
+                    <span class="kpi-trend positive" id="kpiCartTrend">Per order</span>
+                </div>
+            </section>
+
+            <!-- Sales Chart -->
+            <section class="chart-section">
+                <div class="chart-header">
+                    <h2 id="chartTitle">Sales Chart </h2>
+                    <span class="chart-hint">Cross cursor to see details</span>
+                </div>
+                
+                <!-- Javascript will render the chart here -->
+                <div class="bar-chart-container" id="salesChart"></div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

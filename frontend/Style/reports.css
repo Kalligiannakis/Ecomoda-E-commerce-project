@@ -1,0 +1,205 @@
+/* Reports Layout & Header */
+.reports-page {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: var(--panel-bg);
+    border: 1px solid var(--card-border-color);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.reports-header h1 {
+    font-size: 1.6rem;
+    color: var(--heading-alt);
+    margin: 0 0 4px;
+}
+
+.timeframe-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeframe-control label {
+    font-weight: 600;
+    color: var(--heading-alt);
+    font-size: 0.9rem;
+}
+
+.timeframe-control select {
+    padding: 10px 14px;
+    border: 1px solid #c8d6ce;
+    border-radius: 8px;
+    background-color: var(--subtle-bg);
+    color: var(--heading-alt);
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+:is(body[data-theme="dark"], body.dark-theme) .timeframe-control select {
+    border-color: var(--border-color);
+}
+
+.timeframe-control select:focus,
+.timeframe-control select:hover {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(33, 136, 56, 0.15);
+}
+
+/* KPI Cards */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.kpi-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--card-border-color);
+    border-left: 5px solid var(--brand-primary);
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-title {
+    font-size: 0.9rem;
+    color: var(--muted-color);
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--heading-alt);
+}
+
+.kpi-trend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted-color);
+}
+
+.kpi-trend.positive {
+    color: var(--accent-soft-text);
+    background: var(--accent-soft-bg);
+    padding: 4px 10px;
+    border-radius: 20px;
+    align-self: flex-start;
+}
+
+/* Bar Chart Panel (Used in Reports & Dashboard) */
+.chart-section {
+    background: var(--panel-bg);
+    border: 1px solid var(--card-border-color);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chart-header h2 {
+    font-size: 1.2rem;
+    color: var(--heading-alt);
+}
+
+.chart-hint {
+    font-size: 0.8rem;
+    color: var(--muted-color);
+}
+
+.bar-chart-container {
+    height: 280px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    padding-top: 35px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.bar-wrapper {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar {
+    width: 100%;
+    max-width: 55px;
+    background: linear-gradient(180deg, #2ecc71 0%, #1b3b2b 100%);
+    border-radius: 6px 6px 0 0;
+    height: 0%;
+    position: relative;
+    transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s;
+    cursor: pointer;
+}
+
+.bar:hover {
+    filter: brightness(1.2);
+}
+
+.bar::after {
+    content: attr(data-value);
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1b3b2b;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, top 0.2s;
+}
+
+.bar:hover::after {
+    opacity: 1;
+    top: -36px;
+}
+
+.bar-label {
+    font-size: 0.8rem;
+    color: var(--text-color);
+    font-weight: 600;
+    text-align: center;
+}

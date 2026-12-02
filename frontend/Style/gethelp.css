@@ -1,0 +1,241 @@
+/* Help Page Layout & Hero */
+.help-page {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+}
+
+.help-hero {
+    padding: 24px;
+    background: var(--surface-background);
+    border: 1px solid var(--card-border-color);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(25 31 55 / 4%);
+}
+
+.help-hero h1 {
+    margin: 0 0 6px;
+    color: var(--text-color);
+    font-size: 1.6rem;
+}
+
+.help-hero > p {
+    margin: 0 0 18px;
+    color: var(--muted-color);
+}
+
+.help-search-wrapper {
+    max-width: 620px;
+}
+
+.help-search-wrapper input,
+.ticket-form input,
+.ticket-form select,
+.ticket-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    color: var(--text-color);
+    background: var(--surface-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.help-search-wrapper input:focus,
+.ticket-form input:focus,
+.ticket-form select:focus,
+.ticket-form textarea:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgb(33 136 56 / 15%);
+}
+
+/* Contact Cards */
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.contact-card,
+.ticket-section {
+    min-width: 0;
+    padding: 18px;
+    background: var(--surface-background);
+    border: 1px solid var(--card-border-color);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgb(25 31 55 / 4%);
+}
+
+.contact-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.contact-icon {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    color: var(--accent-soft-text);
+    background: var(--accent-soft-bg);
+    border-radius: 9px;
+    font-size: 1.1rem;
+    place-items: center;
+}
+
+.contact-card:nth-child(1) .contact-icon::before {
+    content: "☎";
+}
+
+.contact-card:nth-child(2) .contact-icon::before {
+    content: "@";
+    font-weight: 700;
+}
+
+.contact-card:nth-child(3) .contact-icon::before {
+    content: "✓";
+    font-weight: 700;
+}
+
+.contact-card h3 {
+    margin: 0 0 6px;
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.contact-card p {
+    margin: 0;
+    color: var(--muted-color);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Support Ticket Form & List */
+.help-grid {
+    min-width: 0;
+}
+
+.ticket-section h2 {
+    margin: 0 0 18px;
+    color: var(--text-color);
+    font-size: 1.15rem;
+}
+
+.ticket-form {
+    display: grid;
+    gap: 14px;
+}
+
+.ticket-form .form-group {
+    display: grid;
+    gap: 6px;
+}
+
+.ticket-form label {
+    color: var(--link-color);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.ticket-form textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.btn-submit-ticket {
+    justify-self: start;
+}
+
+.my-tickets {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+}
+
+.my-tickets h3 {
+    margin: 0 0 12px;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.tickets-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ticket-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #f1f4ef;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.88rem;
+}
+
+:is(body[data-theme="dark"], body.dark-theme) .ticket-item {
+    background: var(--subtle-bg);
+}
+
+.ticket-info {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.ticket-info strong {
+    color: var(--heading-color);
+    overflow-wrap: anywhere;
+}
+
+.ticket-info span {
+    color: var(--muted-color);
+    font-size: 0.8rem;
+}
+
+.ticket-badge {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    color: #185b35;
+    background: #e0efdf;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+:is(body[data-theme="dark"], body.dark-theme) .ticket-badge {
+    color: var(--accent-soft-text);
+    background: var(--accent-soft-bg);
+}
+
+/* Responsive Help */
+@media (max-width: 760px) {
+    .help-page {
+        padding: 16px;
+    }
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
