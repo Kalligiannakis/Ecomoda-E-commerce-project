@@ -349,6 +349,7 @@ await db.query(
 // Server Static Files
 const frontendDir = path.join(__dirname, "../frontend");
 app.use(express.static(frontendDir));
+app.use(express.static(path.join(frontendDir, "Pages")));
 app.get("/", (req, res) => {
     res.sendFile(path.join(frontendDir, "dashboard.html"));
 });
