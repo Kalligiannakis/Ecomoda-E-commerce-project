@@ -1,7 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
-const db = require("./db");
+const db = require("./config/db");
 
 const app = express();
 app.use(cors());
@@ -347,7 +347,7 @@ await db.query(
 }
 
 // Server Static Files
-const frontendDir = path.join(__dirname, "..", "Frontend");
+const frontendDir = path.join(__dirname, "../frontend");
 app.use(express.static(frontendDir));
 app.get("/", (req, res) => {
     res.sendFile(path.join(frontendDir, "dashboard.html"));
